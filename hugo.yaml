@@ -88,6 +88,9 @@ markup:
           block:
             - - $$
               - $$
+          inline:
+            - - \(
+              - \)
   highlight:
     noClasses: false
     lineNos: false
