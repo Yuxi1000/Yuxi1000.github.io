@@ -310,19 +310,6 @@ If I had to compress the post into a few practical rules:
 3. **When probing layers, tune the regularization per layer and report a state-only baseline.** Otherwise depth trends can be artifacts of the fit.
 4. **Choose the layer and the tokens together.** Where the action information lives depends on which tokens you read.
 
-## Citation
-
-```bibtex
-@article{zheng2026whichlayer,
-  title   = {Which Layer Should a VLA Read? Middle Layers, Compression Valleys, and Probes},
-  author  = {Zheng, Yuxi},
-  journal = {yuxi1000.github.io},
-  year    = {2026},
-  month   = {Nov},
-  url     = {https://yuxi1000.github.io/posts/which-layer-should-a-vla-read/}
-}
-```
-
 ## References
 
 1. NVIDIA (2025). [GR00T N1: An Open Foundation Model for Generalist Humanoid Robots](https://arxiv.org/abs/2503.14734).
