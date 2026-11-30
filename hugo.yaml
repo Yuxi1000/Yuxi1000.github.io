@@ -59,7 +59,7 @@ params:
   # Dashboard: per-post pageviews, visitor countries, referrers. No cookies, so no
   # consent banner is required.
   goatcounter:
-    code: ""
+    code: "yuxi1000"
     showViews: true # render "<n> views" in each post's meta line
 
   fuseOpts:
