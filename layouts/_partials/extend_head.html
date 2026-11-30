@@ -14,3 +14,53 @@
   });
 </script>
 {{- end }}
+
+{{- with site.Params.goatcounter.code }}
+{{- $gc := . | strings.TrimSpace }}
+{{- if $gc }}
+<!-- GoatCounter: cookieless pageview analytics (per-post views + visitor countries). -->
+<script data-goatcounter="https://{{ $gc }}.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+{{- if (default true site.Params.goatcounter.showViews) }}
+<script>
+  // Show this post's total pageviews in the post meta line.
+  // Data comes from GoatCounter's documented counter endpoint; the request is
+  // read-only and fails silently so the page never breaks if it is unreachable.
+  (function () {
+    var code = "{{ $gc }}";
+    document.addEventListener("DOMContentLoaded", function () {
+      var meta = document.querySelector(".post-single .post-meta");
+      if (!meta) return;
+
+      var path = window.location.pathname;
+      var key = "gc-views:" + path;
+
+      function show(raw) {
+        // GoatCounter groups thousands with a space, so "78 904" must be cleaned.
+        var n = parseInt(String(raw).replace(/[^0-9]/g, ""), 10);
+        if (!n) return;
+        meta.appendChild(document.createTextNode("\u00a0\u00b7\u00a0"));
+        var span = document.createElement("span");
+        span.className = "post-views";
+        span.title = "Total page views";
+        span.textContent = n.toLocaleString("en-US") + " views";
+        meta.appendChild(span);
+      }
+
+      var cached = sessionStorage.getItem(key);
+      if (cached) { show(cached); return; }
+
+      var url = "https://" + code + ".goatcounter.com/counter/" + encodeURIComponent(path) + ".json";
+      fetch(url)
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+        .then(function (data) {
+          sessionStorage.setItem(key, data.count);
+          show(data.count);
+        })
+        .catch(function () { /* analytics unavailable: stay silent */ });
+    });
+  })();
+</script>
+{{- end }}
+{{- end }}
+{{- end }}

@@ -54,6 +54,14 @@ params:
     - name: email
       url: mailto:yz1000@duke.edu
 
+  # GoatCounter analytics. After signing up at https://www.goatcounter.com/signup
+  # put your subdomain in `code` (e.g. "yuxi1000" for https://yuxi1000.goatcounter.com).
+  # Dashboard: per-post pageviews, visitor countries, referrers. No cookies, so no
+  # consent banner is required.
+  goatcounter:
+    code: ""
+    showViews: true # render "<n> views" in each post's meta line
+
   fuseOpts:
     isCaseSensitive: false
     shouldSort: true
